@@ -264,10 +264,3 @@ Laptop-Market-Analysis/
 **Beatriz Almeida**
 
 Aspiring Data Scientist passionate about Python, statistics, and machine learning.
-
-- GitHub: *(add your profile)*
-- LinkedIn: *(add your profile)*
-
----
-
-## ⭐ If you found this project interesting, feel free to star the repository!
