@@ -10,10 +10,10 @@ This analysis identified the main factors influencing laptop prices and revealed
 
 ### Key Findings
 
-- 💻 Dataset with **X laptops** from **Y different brands**.
-- 💰 Laptop prices follow a **right-skewed distribution**, where a small number of premium devices significantly increase the average price.
+- 💻 Dataset with **200 laptops** from **11 different brands** (HP and ASUS have the largest portfolios, with 36 models each).
+- 💰 Laptop prices follow a **right-skewed distribution**: the mean (USD 1,416) is about 23% higher than the median (USD 1,152), pushed up by a smaller group of premium devices.
 - 🏷️ Brands adopt different pricing strategies, ranging from budget-friendly to premium positioning.
-- 💾 Higher RAM capacities are generally associated with higher average laptop prices.
+- 💾 From 4 GB to 32 GB and 96 GB, higher RAM capacity is associated with higher average prices. The 64 GB group breaks this pattern because of a data quality issue (see [Data Quality Note](#%EF%B8%8F-data-quality-note)).
 - 🖥️ Premium CPU models consistently appear in more expensive laptops.
 - ⚡ Performance Level has a strong positive relationship with laptop pricing.
 - 📈 Hardware specifications are the primary drivers of price variation.
@@ -42,7 +42,7 @@ Brands present distinct pricing strategies. Some manufacturers focus on premium 
 
 ![Average Price by RAM](images/ram_average_price.png)
 
-The analysis shows a clear increase in average laptop price as RAM capacity grows, indicating that memory size is an important pricing factor.
+Average price grows with RAM capacity for most groups, indicating that memory size is an important pricing factor. The 64 GB group is the exception: all 12 laptops in it are listed between USD 202 and USD 336, which is not plausible for high-end machines and points to a data entry problem rather than a real market pattern.
 
 ---
 
@@ -59,6 +59,20 @@ High-end processors are consistently associated with premium laptops, while entr
 ![Performance Level](images/performance_level.png)
 
 Performance Level presents a strong relationship with laptop prices. Higher performance categories correspond to higher average prices.
+
+---
+
+# ⚠️ Data Quality Note
+
+While reviewing the results, an inconsistency stands out: **all 12 laptops with 64 GB of RAM** (for example, the Apple MacBook Pro 16" with an M5 Max chip and the Razer Blade 16) are priced between **USD 202 and USD 336**, even though they are classified as *Tier 1: Enthusiast*. For comparison, the other Enthusiast laptops average well above USD 2,000.
+
+These records are very likely price-entry errors. They affect:
+
+- the average price of the 64 GB group;
+- the minimum price and the spread of the *Tier 1: Enthusiast* group;
+- the overall distribution, to a lesser extent.
+
+The conclusions above should be read with this limitation in mind. The next iteration of this project will treat these records explicitly (flagging them as outliers, excluding them, or comparing results with and without them).
 
 ---
 
@@ -97,6 +111,15 @@ The dataset contains information about modern laptops, including:
 - Pandas
 - Matplotlib
 - Jupyter Notebook
+
+# ▶️ How to Run
+
+```bash
+git clone https://github.com/beatrizgba/Laptop-Market-Analysis.git
+cd Laptop-Market-Analysis
+pip install -r requirements.txt
+jupyter notebook main.ipynb
+```
 
 ---
 
@@ -201,7 +224,7 @@ The dataset demonstrates a clear segmentation of the laptop market into entry-le
 # 💡 Business Insights
 
 - Premium hardware significantly increases laptop prices.
-- RAM capacity is one of the strongest indicators of laptop price.
+- RAM capacity is an important indicator of laptop price (once the inconsistent 64 GB records are taken into account).
 - CPU selection strongly impacts product positioning.
 - Performance Level effectively summarizes the relationship between specifications and pricing.
 - Manufacturers adopt distinct pricing strategies to compete in different market segments.
@@ -220,6 +243,7 @@ Possible extensions of this project include:
 - Interactive dashboards using Plotly
 - Dashboard development with Streamlit
 - Machine Learning model for laptop price prediction
+- Explicit treatment of the inconsistent 64 GB price records
 
 ---
 
@@ -240,21 +264,19 @@ Possible extensions of this project include:
 ```
 Laptop-Market-Analysis/
 │
-├── data/
-│   └── modern_laptops_kaggle_dataset.csv
-│
-├── images/
-│   ├── price_distribution.png
+├── images/                              # Charts used in this README
 │   ├── average_price_brand.png
+│   ├── brand_quantity.png
+│   ├── performance_level.png
+│   ├── price_boxplot.png
+│   ├── price_distribution.png
 │   ├── ram_average_price.png
-│   ├── top_cpu_price.png
-│   └── performance_level.png
+│   └── top_cpu_price.png
 │
-├── notebook/
-│   └── laptop_market_analysis.ipynb
-│
-├── README.md
-└── requirements.txt
+├── main.ipynb                           # Full analysis notebook
+├── modern_laptops_kaggle_dataset.csv    # Dataset (Kaggle)
+├── requirements.txt
+└── README.md
 ```
 
 ---
@@ -263,4 +285,6 @@ Laptop-Market-Analysis/
 
 **Beatriz Almeida**
 
-Aspiring Data Scientist passionate about Python, statistics, and machine learning.
+Computer Science student transitioning into data analytics.
+
+[GitHub](https://github.com/beatrizgba) · [Email](mailto:beatrizgbalmeida@gmail.com)
