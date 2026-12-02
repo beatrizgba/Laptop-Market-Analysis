@@ -287,4 +287,4 @@ Laptop-Market-Analysis/
 
 Computer Science student transitioning into data analytics.
 
-[GitHub](https://github.com/beatrizgba) · [Email](mailto:beatrizgbalmeida@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/beatrizgbalmeida/) · [GitHub](https://github.com/beatrizgba) · [Email](mailto:beatrizgbalmeida@gmail.com)
